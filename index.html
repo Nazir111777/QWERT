@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Modern University Project</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ====== BASE ====== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #1e1f2b, #0d0e14);
+  color:#eaeaea;
+  min-height:100vh;
+}
+
+/* ====== HEADER ====== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 40px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:sticky;
+  top:0;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+nav a{
+  color:#bbb;
+  margin:0 12px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#fff;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.search{
+  padding:7px 10px;
+  border:none;
+  border-radius:8px;
+  background:rgba(255,255,255,0.08);
+  color:white;
+  outline:none;
+}
+
+.btn{
+  padding:8px 14px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#4f6ef7;
+  color:white;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#6a85ff;
+}
+
+/* ====== HERO ====== */
+.hero{
+  text-align:center;
+  padding:80px 20px;
+}
+
+.hero h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  color:#aaa;
+}
+
+/* ====== CARD ====== */
+.card{
+  margin:40px auto;
+  max-width:600px;
+  padding:25px;
+  background: rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  text-align:center;
+}
+
+/* ====== FOOTER ====== */
+footer{
+  margin-top:60px;
+  padding:40px;
+  background: rgba(255,255,255,0.03);
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.footer-grid{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-box{
+  max-width:250px;
+}
+
+.footer-box h3{
+  margin-bottom:10px;
+}
+
+.footer-box a{
+  display:block;
+  color:#aaa;
+  text-decoration:none;
+  margin:6px 0;
+}
+
+.footer-box a:hover{
+  color:white;
+}
+
+.social i{
+  font-size:18px;
+  margin-right:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.social i:hover{
+  color:#4f6ef7;
+}
+
+.copy{
+  text-align:center;
+  margin-top:20px;
+  color:#666;
+}
+
+/* ====== MODAL ====== */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:#151623;
+  padding:25px;
+  border-radius:12px;
+  width:300px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+input{
+  width:100%;
+  margin:8px 0;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  background:#222;
+  color:white;
+}
+
+/* animation */
+.fade{
+  animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn{
+  from{transform:scale(0.9);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+body {
+  margin: 0;
+  background: #0f1115;
+  color: #d1d5db;
+  font-family: Arial, sans-serif;
+}
+
+.courses-icons {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 30px;
+  text-align: center;
+}
+
+.icon-card {
+  padding: 22px;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.02);
+  transition: 0.25s ease;
+}
+
+.icon-card:hover {
+  transform: translateY(-4px);
+  border-color: #374151;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+.icon-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+body {
+  margin: 0;
+  background: #0f1115;
+  font-family: Arial, sans-serif;
+  color: #d1d5db;
+}
+
+/* SECTION */
+.courses {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title h2 {
+  font-size: 28px;
+  margin: 0;
+  color: #e5e7eb;
+}
+
+.title p {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #374151;
+}
+
+/* ICON */
+.icon {
+  width: 38px;
+  height: 38px;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.card h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #f3f4f6;
+}
+
+.card p {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 8px 0;
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  color: #9ca3af;
+}
+
+/* PRICE */
+.price {
+  font-size: 16px;
+  margin: 10px 0;
+  color: #e5e7eb;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #374151;
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #1f2937;
+}
+
+body {
+  margin: 0;
+  background: #0f1115;
+  font-family: Arial, sans-serif;
+  color: #d1d5db;
+}
+
+/* SECTION */
+.reviews {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #e5e7eb;
+}
+
+.title p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #374151;
+}
+
+/* NAME */
+.name {
+  font-size: 15px;
+  color: #f3f4f6;
+  margin: 0;
+}
+
+/* COURSE */
+.course {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* TEXT */
+.text {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* STARS */
+.stars {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+
+body {
+  margin: 0;
+  background: #0f1115;
+  font-family: Arial, sans-serif;
+  color: #d1d5db;
+}
+
+/* SECTION */
+.stats {
+  padding: 80px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* TITLE */
+.title h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #e5e7eb;
+}
+
+.title p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* GRID */
+.grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  background: rgba(255,255,255,0.02);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #374151;
+}
+
+/* NUMBER */
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #e5e7eb;
+}
+
+/* LABEL */
+.label {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+body {
+  height: 2000px; /* чтобы была прокрутка */
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Кнопка вверх */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 55px;
+  height: 55px;
+  font-size: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(59, 116, 240);
+  color: white;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+#scrollTopBtn:hover {
+  background: #444;
+  transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ACADEMY EVLOEV</div>
+
+  <nav>
+    <a href="#">Главная</a>
+    <a href="#">Курсы</a>
+    <a href="#">О нас</a>
+  </nav>
+
+  <div class="actions">
+    <input class="search" placeholder="Поиск...">
+    <button class="btn" onclick="openLogin()">Вход</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>КУРСЫ ПРО ПРОГРАММИРОВАНИЮ</h1>
+  <p>PYTHON • C++ • JS • SQL</p>
+</section>
+
+<section class="courses-icons">
+    <div class="container">
+  
+      <div class="icon-grid">
+  
+        <div class="icon-card">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M12 2c-3 0-5 2-5 5v3h10V7c0-3-2-5-5-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7 9c-3 0-5 2-5 5v3c0 3 2 5 5 5h3v-4H7c-1 0-2-1-2-2v-2h5v-5H7z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="9" cy="6" r="1" fill="currentColor"/>
+          </svg>
+          <p>Python</p>
+        </div>
+  
+        <div class="icon-card">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M12 3c2 3-2 4-2 6s6 2 6 6-4 6-4 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 17h8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <p>Java</p>
+        </div>
+  
+        <div class="icon-card">
+          <svg viewBox="0 0 24 24" class="icon">
+            <path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"/>
+            <text x="13" y="10" font-size="4" fill="currentColor">C++</text>
+          </svg>
+          <p>C++</p>
+        </div>
+  
+        <div class="icon-card">
+          <svg viewBox="0 0 24 24" class="icon">
+            <ellipse cx="12" cy="5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M5 5v10c0 2 3 4 7 4s7-2 7-4V5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <p>SQL</p>
+        </div>
+  
+        <div class="icon-card">
+          <svg viewBox="0 0 24 24" class="icon">
+            <circle cx="6" cy="12" r="2" stroke="currentColor" fill="none"/>
+            <circle cx="18" cy="6" r="2" stroke="currentColor" fill="none"/>
+            <circle cx="18" cy="18" r="2" stroke="currentColor" fill="none"/>
+            <path d="M7.5 11l8-4M7.5 13l8 4" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <p>SMM</p>
+        </div>
+  
+      </div>
+  
+    </div>
+  </section>
+
+  <section class="courses">
+    <div class="container">
+  
+      <div class="title">
+        <h2>Наши курсы</h2>
+        <p>Практика, проекты и быстрый результат</p>
+      </div>
+  
+      <div class="grid">
+  
+        <!-- PYTHON -->
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 2c-3 0-5 2-5 5v3h10V7c0-3-2-5-5-5z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <h3>Python с нуля</h3>
+          <p>Основы + проекты + автоматизация</p>
+  
+          <div class="tags">
+            <span class="tag">Beginner</span>
+            <span class="tag">12 недель</span>
+          </div>
+  
+          <div class="price">€19.99</div>
+          <a href="#" class="btn">Купить</a>
+        </div>
+  
+        <!-- JAVA -->
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 3c2 3-2 4-2 6s6 2 6 6-4 6-4 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+  
+          <h3>Java Pro</h3>
+          <p>OOP, backend и реальные проекты</p>
+  
+          <div class="tags">
+            <span class="tag">Intermediate</span>
+            <span class="tag">10 недель</span>
+          </div>
+  
+          <div class="price">€24.99</div>
+          <a href="#" class="btn">Купить</a>
+        </div>
+  
+        <!-- SQL -->
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+  
+          <h3>SQL & Databases</h3>
+          <p>Запросы, таблицы, аналитика</p>
+  
+          <div class="tags">
+            <span class="tag">Beginner</span>
+            <span class="tag">6 недель</span>
+          </div>
+  
+          <div class="price">€14.99</div>
+          <a href="#" class="btn">Купить</a>
+        </div>
+  
+        <!-- C++ -->
+        <div class="card">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+  
+          <h3>C++ Master</h3>
+          <p>Алгоритмы и системное программирование</p>
+  
+          <div class="tags">
+            <span class="tag">Advanced</span>
+            <span class="tag">14 недель</span>
+          </div>
+  
+          <div class="price">€29.99</div>
+          <a href="#" class="btn">Купить</a>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+
+
+  <section class="reviews">
+    <div class="container">
+  
+      <div class="title">
+        <h2>Отзывы студентов</h2>
+        <p>Реальные результаты наших учеников</p>
+      </div>
+  
+      <div class="grid">
+  
+        <div class="card">
+          <p class="name">Абабукар Сукиев</p>
+          <p class="course">Python курс</p>
+          <p class="text">
+            За 2 месяца начал писать скрипты и устроился на стажировку.
+            Объяснения простые и понятные.
+          </p>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+  
+        <div class="card">
+          <p class="name">Курейш Кокурхоев</p>
+          <p class="course">SQL & Databases</p>
+          <p class="text">
+            Наконец-то понял базы данных. До этого всё казалось сложным,
+            а тут всё разложено по шагам.
+          </p>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+  
+        <div class="card">
+          <p class="name">Абдул-Малик Евлоев</p>
+          <p class="course">Java Pro</p>
+          <p class="text">
+            Делал реальные проекты. Теперь понимаю, как работает backend.
+            Курсы стоят своих денег.
+          </p>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+  
+        <div class="card">
+          <p class="name">Ахмед Евлоев</p>
+          <p class="course">C++</p>
+          <p class="text">
+            Сложный язык, но объясняют очень просто.
+            Появилось понимание алгоритмов.
+          </p>
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+        </div>
+  
+      </div>
+  
+    </div>
+  </section>
+
+
+  <section class="stats">
+    <div class="container">
+  
+      <div class="title">
+        <h2>Наши результаты</h2>
+        <p>Цифры, которые показывают рост платформы</p>
+      </div>
+  
+      <div class="grid">
+  
+        <div class="card">
+          <div class="number">10 000+</div>
+          <div class="label">Студентов</div>
+        </div>
+  
+        <div class="card">
+          <div class="number">120+</div>
+          <div class="label">Уроков</div>
+        </div>
+  
+        <div class="card">
+          <div class="number">5</div>
+          <div class="label">Курсов</div>
+        </div>
+  
+        <div class="card">
+          <div class="number">95%</div>
+          <div class="label">Успешных учеников</div>
+        </div>
+  
+      </div>
+  
+    </div>
+  </section>
+  
+
+
+
+
+<button id="scrollTopBtn">↑</button>
+
+
+
+<footer>
+  <div class="footer-grid">
+
+    <div class="footer-box">
+      <h3>О проекте</h3>
+      <p>Здесь вы можете освоить подходящий для вас курс.</p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Разделы</h3>
+      <a href="#">Главная</a>
+      <a href="#">Личный кабинет</a>
+      <a href="#">Настройки</a>
+    </div>
+
+    <div class="footer-box social">
+      <h3>Соцсети</h3>
+      <i class="fab fa-telegram"><a href=""></a></i>
+      <i class="fab fa-vk"></i>
+      <i class="fab fa-github"></i>
+    </div>
+
+    <div class="footer-box">
+      <h3>Контакты</h3>
+      <p>Email: nazirevloev@mail.com</p>
+      <p>Tel: +921 199 00 66</p>
+    </div>
+
+  </div>
+
+  <div class="copy">© 2026 ACADEMY EVLOEVA</div>
+</footer>
+
+<!-- LOGIN -->
+<div class="modal" id="login">
+  <div class="modal-content fade">
+    <h3>Вход</h3>
+    <input placeholder="Логин">
+    <input type="password" placeholder="Пароль">
+    <button class="btn" onclick="closeLogin()">Войти</button>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="modal" id="profile">
+  <div class="modal-content fade">
+    <h3>Профиль</h3>
+    <p>Имя: Student</p>
+    <p>Курс: 2</p>
+    <p>Статус: активен</p>
+    <button class="btn" onclick="closeProfile()">Закрыть</button>
+  </div>
+</div>
+
+
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+  <input type="hidden" name="cmd" value="_xclick">
+  <input type="hidden" name="business" value="YOUR_PAYPAL_EMAIL">
+  <input type="hidden" name="item_name" value="Онлайн курс">
+  <input type="hidden" name="amount" value="19">
+  <input type="hidden" name="currency_code" value="EUR">
+
+  <button class="btn" type="submit">КЛИКНИ И ОПЛАТИ</button>
+</form>
+<script>
+    
+// кнопка
+const btn = document.getElementById("scrollTopBtn");
+
+// показать/скрыть кнопку
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    btn.style.display = "block";
+  } else {
+    btn.style.display = "none";
+  }
+});
+
+// плавный скролл вверх
+btn.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+
+function openLogin(){
+  document.getElementById("login").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("login").style.display="none";
+}
+
+function openProfile(){
+  document.getElementById("profile").style.display="flex";
+}
+
+function closeProfile(){
+  document.getElementById("profile").style.display="none";
+}
+</script>
+
+</body>
+</html>
